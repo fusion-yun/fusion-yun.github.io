@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% seo %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <link rel="alternate" hreflang="zh-CN" href="{{ '/' | absolute_url }}">
+    <link rel="alternate" hreflang="en" href="{{ '/index.en.html' | absolute_url }}">
+    {% include head-custom.html %}
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      <header class="fy-home-header">
+        <a href="{{ page.url | relative_url }}"><img src="{{ '/docs/assets/brand/logo.svg' | relative_url }}" alt="FuYun" width="180" height="37"></a>
+        {% if page.lang == "en" %}
+          <a href="{{ '/' | relative_url }}" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+        {% else %}
+          <a href="{{ '/index.en.html' | relative_url }}" hreflang="en" lang="en">English</a>
+        {% endif %}
+      </header>
+      <main>
+        {{ content }}
+      </main>
+    </div>
+  </body>
+</html>

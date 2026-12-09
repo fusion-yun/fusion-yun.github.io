@@ -1,0 +1,29 @@
+{% if page.lang == "en" %}
+  {% assign status_lang = "en" %}
+  {% assign status_loading = "Loading the latest offline V&V results…" %}
+  {% assign status_pending = "LOADING" %}
+  {% assign status_module = "Modules" %}
+  {% assign status_workflow = "Workflows" %}
+  {% assign status_details = "View details" %}
+  {% assign status_updated = "Updated" %}
+  {% assign status_error = "Nightly V&V results are unavailable. See the dashboard for details." %}
+{% else %}
+  {% assign status_lang = "zh" %}
+  {% assign status_loading = "正在获取最近一次离线 V&V 回归状态…" %}
+  {% assign status_pending = "加载中" %}
+  {% assign status_module = "模块" %}
+  {% assign status_workflow = "工作流" %}
+  {% assign status_details = "查看详情" %}
+  {% assign status_updated = "更新于" %}
+  {% assign status_error = "暂时无法加载 Nightly V&V 回执，请查看状态看板。" %}
+{% endif %}
+<div class="fy-vv-bar" id="home-vv-bar" role="status" aria-live="polite"
+     data-source="{{ '/data/vv-status.json' | relative_url }}"
+     data-module="{{ status_module }}" data-workflow="{{ status_workflow }}"
+     data-updated="{{ status_updated | escape }}" data-error="{{ status_error | escape }}">
+  <span class="fy-vv-badge fy-vv-warn" id="home-vv-badge">{{ status_pending }}</span>
+  <span class="fy-vv-meta" id="home-vv-text">{{ status_loading | escape }}</span>
+  <span id="home-vv-time"></span>
+  <a class="fy-vv-link" href="{{ '/fylite/vv-status.html' | relative_url }}?lang={{ status_lang }}">{{ status_details }} →</a>
+</div>
+<script src="{{ '/assets/home-vv.js' | relative_url }}" defer></script>
