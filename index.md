@@ -11,6 +11,7 @@ description: FyLite 是 FuYun（fyo 语义契约）的 Rust 轻量级实现：�
     <strong>FyLite</strong> 是面向托卡马克放电设计、1.5D 输运演化、2D 平衡反演与贝叶斯诊断同化（UQ）的轻量级物理建模工具集。以自足的 Rust 计算内核为核心，内置零版权合成装置（<code>generic-d</code> / <code>generic-st</code> / <code>generic-iter</code>），提供原生 <strong><code>fy</code> CLI</strong>、纯标准库 <strong>Python 3.14 SDK</strong> 与可选 <strong><code>SpWorkbench</code></strong> 节点库回环接口。
   </p>
   <div class="fy-actions">
+    <a class="fy-btn" href="https://github.com/fusion-yun/fylite/releases">下载 FyLite</a>
     <a class="fy-btn fy-btn-primary" href="./fylite/vv-status.html">Nightly V&amp;V 状态 →</a>
     <a class="fy-btn" href="./fylite/features.html">物理功能与边界</a>
     <a class="fy-btn" href="./fylite/guide/index.html">用户指南</a>
@@ -124,6 +125,7 @@ FyLite 采用 **五态公开 V&V 门控**（`PASS` / `FAIL` / `OPEN_DEFECT` / `B
 
 **FyLite** is the lightweight Rust implementation of the **FuYun (`fyo`)** semantic contract for tokamak integrated modelling — covering 0-D discharge design, 1.5-D transport evolution, 2-D fixed/free-boundary Grad–Shafranov equilibria, and kinetic reconstruction with Bayesian uncertainty quantification (UQ).
 
+- [**Download FyLite**](https://github.com/fusion-yun/fylite/releases) from GitHub Releases.
 - **Three entry points**: the standalone `fy` CLI (`run`, `data`, `list`, `validate`, `doctor`, `serve`), a pure-stdlib Python `>=3.14` SDK backed by in-process `fylite._native` (PyO3) with transparent CLI fallback, and an optional headless `fy serve` loopback API for `SpWorkbench` node-library integration.
 - **Automated Verification**: public offline physics modules and workflow presets are evaluated daily under the five-state V&V contract (`PASS / FAIL / OPEN_DEFECT / BLOCKED / STALE`) on the [**Nightly V&V Status Dashboard**](./fylite/vv-status.html?lang=en).
 - **Capabilities & Licensing**: see [**Capabilities and Limits**](./fylite/features.en.html) and [LICENSE](./LICENSE) for scope disclaimers and per-path licensing terms.
