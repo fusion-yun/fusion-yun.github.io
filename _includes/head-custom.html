@@ -22,4 +22,114 @@
     text-align: left;
   }
   .markdown-body figure figcaption em { color: #6e7781; }
+
+  /* FyLite-focused landing layout (primer-compatible, zero external deps). */
+  .fy-hero {
+    background: linear-gradient(135deg, #f6f9fe 0%, #ffffff 65%, #fff9f2 100%);
+    border: 1px solid #d0d7de;
+    border-radius: 10px;
+    padding: 28px 26px 22px;
+    margin: 12px 0 22px;
+  }
+  .fy-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #57606a;
+    margin: 0 0 10px;
+  }
+  .fy-hero-logo {
+    display: block;
+    max-width: 280px;
+    height: auto;
+    margin: 0 0 12px;
+  }
+  .fy-hero-lead {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #24292f;
+    margin: 0 0 18px;
+  }
+  .fy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 16px;
+  }
+  .fy-btn {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 6px;
+    border: 1px solid #d0d7de;
+    background: #ffffff;
+    color: #24292f !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+  }
+  .fy-btn:hover { background: #f3f4f6; }
+  .fy-btn-primary {
+    background: #1668c8;
+    border-color: #1668c8;
+    color: #ffffff !important;
+  }
+  .fy-btn-primary:hover { background: #1256a6; }
+
+  .fy-vv-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #d8dee4;
+    background: #ffffff;
+    font-size: 13.5px;
+    color: #57606a;
+  }
+  .fy-vv-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .fy-vv-pass { background: rgba(16, 137, 122, 0.13); color: #0f766e; border: 1px solid rgba(16, 137, 122, 0.35); }
+  .fy-vv-warn { background: rgba(167, 89, 9, 0.13); color: #9a5208; border: 1px solid rgba(167, 89, 9, 0.35); }
+  .fy-vv-fail { background: rgba(208, 52, 44, 0.13); color: #b91c1c; border: 1px solid rgba(208, 52, 44, 0.35); }
+  .fy-vv-meta { color: #24292f; font-variant-numeric: tabular-nums; }
+  .fy-vv-link { margin-left: auto; font-weight: 600; font-size: 13px; }
+
+  .fy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin: 16px 0 24px;
+  }
+  .fy-card {
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 16px 16px 14px;
+  }
+  .fy-card h3 {
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+    font-size: 16px !important;
+    color: #1f2328;
+  }
+  .fy-card p {
+    margin: 0 0 10px !important;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #57606a;
+  }
+  .fy-card p:last-child { margin-bottom: 0 !important; }
+
+  @media (max-width: 600px) {
+    .fy-hero { padding: 20px 16px 18px; }
+    .fy-vv-link { margin-left: 0; }
+  }
 </style>
