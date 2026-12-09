@@ -140,6 +140,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (url.pathname.indexOf('/api/') >= 0) return;          // the live data face
+  if (url.pathname.indexOf('/data/vv-status.json') >= 0) return; // never cache live V&V status
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) =>
     hit || fetch(e.request).then((res) => {
       //: what was fetched and is ours joins the cache, so a page reached by a

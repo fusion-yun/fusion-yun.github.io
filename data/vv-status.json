@@ -1,0 +1,681 @@
+{
+  "schema": "fylite.public-vv-status/1",
+  "updated_at": "2026-12-09T01:38:06Z",
+  "channel": "nightly",
+  "tag": "nightly-20261209",
+  "version": "0.0.1-alpha.3",
+  "tier": "merge",
+  "status": "PASS",
+  "counts": {
+    "PASS": 102,
+    "FAIL": 0,
+    "OPEN_DEFECT": 0,
+    "BLOCKED": 0,
+    "STALE": 0
+  },
+  "coverage": {
+    "module": {
+      "registered": 26,
+      "expected": 26
+    },
+    "workflow": {
+      "registered": 33,
+      "expected": 33
+    }
+  },
+  "suites": {
+    "coverage": {
+      "PASS": 1,
+      "FAIL": 0,
+      "OPEN_DEFECT": 0,
+      "BLOCKED": 0,
+      "STALE": 0
+    },
+    "module": {
+      "PASS": 67,
+      "FAIL": 0,
+      "OPEN_DEFECT": 0,
+      "BLOCKED": 0,
+      "STALE": 0
+    },
+    "workflow": {
+      "PASS": 34,
+      "FAIL": 0,
+      "OPEN_DEFECT": 0,
+      "BLOCKED": 0,
+      "STALE": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "fylite.catalog.coverage",
+      "suite": "coverage",
+      "status": "PASS",
+      "duration_s": 0.0
+    },
+    {
+      "id": "eq.solovev.invalid-grid",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.017
+    },
+    {
+      "id": "eq.solovev.q0",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.766
+    },
+    {
+      "id": "module.adas-species",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.565
+    },
+    {
+      "id": "module.adas-species.unknown-species",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.beam",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 1.066
+    },
+    {
+      "id": "module.beam.missing-input",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.bootstrap",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 1.868
+    },
+    {
+      "id": "module.bootstrap.missing-input",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.bootstrap.sauter1999",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 1.767
+    },
+    {
+      "id": "module.breakdown",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.616
+    },
+    {
+      "id": "module.breakdown.unrated-coils",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.665
+    },
+    {
+      "id": "module.core-edge",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 11.434
+    },
+    {
+      "id": "module.core-edge.missing-input",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.716
+    },
+    {
+      "id": "module.device-check",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.766
+    },
+    {
+      "id": "module.device-check.missing-device",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.716
+    },
+    {
+      "id": "module.equilibrium-analyze",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.716
+    },
+    {
+      "id": "module.equilibrium-analyze.missing-input",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.715
+    },
+    {
+      "id": "module.evolve-free-boundary",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.715
+    },
+    {
+      "id": "module.evolve-free-boundary.missing-input",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.665
+    },
+    {
+      "id": "module.evolve.cell-centred",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.evolve.cell-centred-no-ladder",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.716
+    },
+    {
+      "id": "module.evolve.nodal",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.716
+    },
+    {
+      "id": "module.fast-nuclear-observe",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.fast-nuclear-observe.missing-input",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.fixed-boundary",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.866
+    },
+    {
+      "id": "module.fixed-boundary.mapped",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 1.768
+    },
+    {
+      "id": "module.fixed-boundary.missing-input",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.fixed-boundary.spectral",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 3.821
+    },
+    {
+      "id": "module.forces",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.815
+    },
+    {
+      "id": "module.forces.missing-input",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.forward",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.716
+    },
+    {
+      "id": "module.forward.mapped",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 1.267
+    },
+    {
+      "id": "module.forward.missing-input",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.565
+    },
+    {
+      "id": "module.graph-transport",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.715
+    },
+    {
+      "id": "module.graph-transport.missing-input",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.icrh",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.icrh.missing-input",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.icrh.self-consistent",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.766
+    },
+    {
+      "id": "module.interpretive",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.interpretive.unknown-geometry",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.pedestal",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.616
+    },
+    {
+      "id": "module.pedestal.zero-current",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.566
+    },
+    {
+      "id": "module.pressure",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.pressure.circular-source",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.rf-ray",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 1.768
+    },
+    {
+      "id": "module.rf-ray.lh",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 4.322
+    },
+    {
+      "id": "module.rf-ray.missing-input",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.715
+    },
+    {
+      "id": "module.scenario-design",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.616
+    },
+    {
+      "id": "module.scenario-design.optimize",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.766
+    },
+    {
+      "id": "module.scenario-design.unknown-mode",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.sol",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.sol.invalid-power",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.665
+    },
+    {
+      "id": "module.transport",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.665
+    },
+    {
+      "id": "module.transport.unknown-closure",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.turbulence.page",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.766
+    },
+    {
+      "id": "module.turbulence.species",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 1.467
+    },
+    {
+      "id": "module.turbulence.unknown-deck",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.716
+    },
+    {
+      "id": "module.universal-pulse.fast",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.265
+    },
+    {
+      "id": "module.universal-pulse.normal",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 1.818
+    },
+    {
+      "id": "module.universal-pulse.unknown-tier",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.116
+    },
+    {
+      "id": "module.vstab",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.vstab.ideal-unstable",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.667
+    },
+    {
+      "id": "module.zerod.evaluate",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.zerod.flux",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.zerod.predict",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.zerod.unknown-stage",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.666
+    },
+    {
+      "id": "module.zerod.uq",
+      "suite": "module",
+      "status": "PASS",
+      "duration_s": 0.665
+    },
+    {
+      "id": "builtin.data.convert",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.148
+    },
+    {
+      "id": "builtin.data.merge",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.149
+    },
+    {
+      "id": "builtin.design.breakdown",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.7
+    },
+    {
+      "id": "builtin.design.check-device",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.681
+    },
+    {
+      "id": "builtin.design.point",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.28
+    },
+    {
+      "id": "builtin.design.popcon",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.75
+    },
+    {
+      "id": "builtin.diag.assimilate",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 2.199
+    },
+    {
+      "id": "builtin.diag.reconstruct",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 2.251
+    },
+    {
+      "id": "builtin.diag.uq",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 3.755
+    },
+    {
+      "id": "builtin.eq.analyze",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.747
+    },
+    {
+      "id": "builtin.eq.analyze-file",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.7
+    },
+    {
+      "id": "builtin.eq.breakdown-and-forces",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.85
+    },
+    {
+      "id": "builtin.eq.breakdown-and-forces.upstream-refusal",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.665
+    },
+    {
+      "id": "builtin.eq.em",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.7
+    },
+    {
+      "id": "builtin.eq.evolve-fb",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.75
+    },
+    {
+      "id": "builtin.eq.forces",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.847
+    },
+    {
+      "id": "builtin.eq.free-boundary",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.75
+    },
+    {
+      "id": "builtin.eq.solve",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.9
+    },
+    {
+      "id": "builtin.eq.solve-and-analyze",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.899
+    },
+    {
+      "id": "builtin.eq.solve-and-bootstrap",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 2.099
+    },
+    {
+      "id": "builtin.eq.solve-and-ec",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 2.001
+    },
+    {
+      "id": "builtin.pulse.adas",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.698
+    },
+    {
+      "id": "builtin.pulse.bootstrap",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 1.799
+    },
+    {
+      "id": "builtin.pulse.core-edge",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 10.367
+    },
+    {
+      "id": "builtin.pulse.edge",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.7
+    },
+    {
+      "id": "builtin.pulse.evolve",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 1.799
+    },
+    {
+      "id": "builtin.pulse.fusion",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.6
+    },
+    {
+      "id": "builtin.pulse.hcd",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 1.751
+    },
+    {
+      "id": "builtin.pulse.icrh",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.647
+    },
+    {
+      "id": "builtin.pulse.interpretive",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.597
+    },
+    {
+      "id": "builtin.pulse.nbi",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 1.048
+    },
+    {
+      "id": "builtin.pulse.sol",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.697
+    },
+    {
+      "id": "builtin.pulse.transport-1d",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 0.75
+    },
+    {
+      "id": "builtin.pulse.turbulence",
+      "suite": "workflow",
+      "status": "PASS",
+      "duration_s": 1.852
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "tag": "nightly-20261209",
+      "status": "PASS",
+      "counts": {
+        "PASS": 102,
+        "FAIL": 0,
+        "OPEN_DEFECT": 0,
+        "BLOCKED": 0,
+        "STALE": 0
+      }
+    }
+  ],
+  "disclaimer": {
+    "zh": "以上为离线合成与基准算例的自动化 V&V 回归结果，不代表实验装置炮次的全面物理认证。",
+    "en": "Automated offline synthetic and benchmark V&V regression results; does not constitute comprehensive experimental shot qualification."
+  }
+}

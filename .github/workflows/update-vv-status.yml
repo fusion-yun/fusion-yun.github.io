@@ -1,0 +1,74 @@
+name: Update Public V&V Status
+
+on:
+  repository_dispatch:
+    types: [fylite-vv-update]
+  workflow_dispatch:
+    inputs:
+      status_json_b64:
+        description: "Base64-encoded fylite.public-vv-status/1 JSON payload"
+        type: string
+        required: false
+
+concurrency:
+  group: update-vv-status
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-status:
+    name: Validate & Commit Public V&V Status
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Decode, sanitize, and write data/vv-status.json
+        env:
+          PAYLOAD_B64: ${{ github.event.client_payload.status_json_b64 || inputs.status_json_b64 || '' }}
+        run: |
+          if [[ -z "${PAYLOAD_B64:-}" ]]; then
+            echo "No status_json_b64 payload supplied; nothing to update."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          from pathlib import Path
+          import re
+
+          raw_bytes = base64.b64decode(os.environ["PAYLOAD_B64"].strip(), validate=True)
+          text = raw_bytes.decode("utf-8")
+
+          for pat in (r"simpla-fusion", r"ssh://", r"/mnt/", r"/home/"):
+              if re.search(pat, text, flags=re.IGNORECASE):
+                  raise ValueError(f"Rejected payload matching forbidden pattern {pat!r}")
+
+          doc = json.loads(text)
+          if doc.get("schema") != "fylite.public-vv-status/1":
+              raise ValueError(f"Unexpected schema: {doc.get('schema')!r}")
+          for key in ("updated_at", "status", "counts", "cases", "history"):
+              if key not in doc:
+                  raise ValueError(f"Missing required field {key!r}")
+
+          out_path = Path("data/vv-status.json")
+          out_path.parent.mkdir(parents=True, exist_ok=True)
+          out_path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print(f"Updated {out_path} (status={doc['status']}, tag={doc.get('tag')}, updated_at={doc['updated_at']})")
+          PY
+
+      - name: Commit and push updated data/vv-status.json
+        run: |
+          if git diff --quiet data/vv-status.json && [[ -z "$(git status --porcelain data/vv-status.json)" ]]; then
+            echo "data/vv-status.json unchanged; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/vv-status.json
+          git commit -m "chore(vv): update nightly public V&V status"
+          git push origin main

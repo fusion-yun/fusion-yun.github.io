@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fylite Nightly V&amp;V 状态</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<meta name="description" content="FyLite 自动化 Nightly 离线基准与物理验证（V&V）状态面板。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script src="assets/host.js"></script>
+<style>
+  .vv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin: 14px 0; }
+  .vv-tile { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 12px 14px; }
+  .vv-tile .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .vv-tile .v { font-size: 26px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .vv-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: .03em; }
+  .vv-PASS { background: rgba(16, 137, 122, .14); color: var(--alt); border: 1px solid rgba(16, 137, 122, .35); }
+  .vv-WARN, .vv-STALE { background: rgba(167, 89, 9, .14); color: var(--warn); border: 1px solid rgba(167, 89, 9, .35); }
+  .vv-FAIL { background: rgba(208, 52, 44, .14); color: var(--lcfs); border: 1px solid rgba(208, 52, 44, .35); }
+  .vv-meta { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 10px 0 14px; font-size: 14px; color: var(--muted); }
+  .vv-meta code { font-size: 13px; }
+  .vv-cov { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
+  .vv-bar-wrap { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 6px; }
+  .vv-bar { height: 100%; background: var(--alt); }
+  .vv-hist { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+  .vv-day { padding: 4px 8px; border-radius: 6px; font-size: 12px; border: 1px solid var(--line); background: var(--panel); font-variant-numeric: tabular-nums; }
+  .vv-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+  .vv-controls select, .vv-controls input { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); font-size: 13px; }
+  .vv-stale-banner { border: 1px solid var(--warn); background: rgba(167, 89, 9, .10); color: var(--fg); border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+  .vv-note { font-size: 13px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 18px; }
+</style>
+</head>
+<body data-page="vv-status">
+
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/fy_mark.svg" alt="" width="32" height="32"></a>
+  <div class="titles">
+    <h1 id="hdr-title">fylite Nightly V&amp;V 状态</h1>
+    <span class="sub" id="hdr-sub">离线基准与工作流回归每日状态</span>
+  </div>
+  <nav>
+    <a href="index.html" class="navic" id="nav-home" title="演示首页">首页</a>
+    <a href="features.html" class="navic" id="nav-feat" title="物理功能与边界">功能</a>
+    <button id="lang-toggle" class="iconbtn" type="button" title="Switch language">EN</button>
+    <button id="theme-toggle" class="iconbtn" type="button"></button>
+  </nav>
+</header>
+
+<main class="doc">
+  <div id="vv-stale" class="vv-stale-banner" hidden></div>
+
+  <div class="vv-meta" id="vv-summary-bar">
+    <span id="vv-overall-badge" class="vv-badge vv-WARN">LOADING</span>
+    <span id="vv-tag-wrap">Tag: <code id="vv-tag">-</code></span>
+    <span id="vv-ver-wrap">Version: <code id="vv-ver">-</code></span>
+    <span id="vv-tier-wrap">Tier: <code id="vv-tier">-</code></span>
+    <span id="vv-time-wrap"><span id="lbl-updated">更新时间</span>: <code id="vv-updated">-</code></span>
+  </div>
+
+  <div class="vv-grid" id="vv-counts"></div>
+
+  <h2 id="h-cov">目录覆盖率</h2>
+  <div class="vv-cov" id="vv-coverage"></div>
+
+  <h2 id="h-hist">近期历史</h2>
+  <div class="vv-hist" id="vv-history"></div>
+
+  <h2 id="h-suites">按套件汇总</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th id="th-suite">套件</th>
+          <th>PASS</th>
+          <th>FAIL</th>
+          <th>OPEN_DEFECT</th>
+          <th>BLOCKED</th>
+          <th>STALE</th>
+        </tr>
+      </thead>
+      <tbody id="vv-suites-body"></tbody>
+    </table>
+  </div>
+
+  <h2 id="h-cases">算例明细</h2>
+  <details id="vv-cases-details" open>
+    <summary id="lbl-cases-toggle">展开 / 收起全部公开算例</summary>
+    <div class="vv-controls">
+      <label><span id="lbl-filter-suite">套件</span>
+        <select id="filter-suite"><option value="">ALL</option></select>
+      </label>
+      <label><span id="lbl-filter-status">状态</span>
+        <select id="filter-status">
+          <option value="">ALL</option>
+          <option value="PASS">PASS</option>
+          <option value="FAIL">FAIL</option>
+          <option value="OPEN_DEFECT">OPEN_DEFECT</option>
+          <option value="BLOCKED">BLOCKED</option>
+          <option value="STALE">STALE</option>
+        </select>
+      </label>
+      <label><span id="lbl-filter-q">搜索</span>
+        <input id="filter-q" type="search" placeholder="case id...">
+      </label>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th id="th-c-suite">套件</th>
+            <th id="th-c-status">状态</th>
+            <th id="th-c-dur">耗时 (s)</th>
+          </tr>
+        </thead>
+        <tbody id="vv-cases-body"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <p class="vv-note" id="vv-disclaimer"></p>
+</main>
+
+<footer>
+  <a class="mark" href="index.html" tabindex="-1" aria-hidden="true"><img src="assets/fy_mark.svg" alt="" width="24" height="24"></a>
+  <a href="features.html" id="ftr-feat">物理功能</a>
+  <a href="credits.html" id="ftr-cred">版权与致谢</a>
+  <span class="copy">© 2026 ASIPP &amp; fylite contributors · Apache-2.0</span>
+</footer>
+
+<script>
+(function () {
+  var I18N = {
+    zh: {
+      title: "fylite Nightly V&V 状态",
+      sub: "离线基准与工作流回归每日状态",
+      home: "首页",
+      feat: "功能",
+      updated: "更新时间",
+      cov: "目录覆盖率",
+      hist: "近期历史",
+      suites: "按套件汇总",
+      suite: "套件",
+      cases: "算例明细",
+      toggleCases: "展开 / 收起全部公开算例",
+      fSuite: "套件",
+      fStatus: "状态",
+      fSearch: "搜索",
+      cStatus: "状态",
+      cDur: "耗时 (s)",
+      ftrFeat: "物理功能",
+      ftrCred: "版权与致谢",
+      staleWarn: "注意：最近一次 V&V 状态已超过 48 小时未更新（状态已降级为 STALE），请核查上游作业。",
+      loadErr: "无法加载 ../data/vv-status.json：",
+      moduleCov: "公开物理模块",
+      workflowCov: "内置工作流预设",
+      langBtn: "EN"
+    },
+    en: {
+      title: "fylite Nightly V&V Status",
+      sub: "Daily offline benchmark and workflow regression summary",
+      home: "Home",
+      feat: "Capability",
+      updated: "Updated",
+      cov: "Catalog Coverage",
+      hist: "Recent History",
+      suites: "Summary by Suite",
+      suite: "Suite",
+      cases: "Case Details",
+      toggleCases: "Show / hide all public cases",
+      fSuite: "Suite",
+      fStatus: "Status",
+      fSearch: "Search",
+      cStatus: "Status",
+      cDur: "Duration (s)",
+      ftrFeat: "Capability",
+      ftrCred: "Copyright & credits",
+      staleWarn: "Warning: latest V&V status is older than 48 hours (effective status downgraded to STALE).",
+      loadErr: "Failed to load ../data/vv-status.json: ",
+      moduleCov: "Public Physics Modules",
+      workflowCov: "Builtin Workflow Presets",
+      langBtn: "中文"
+    }
+  };
+
+  var urlLang = new URLSearchParams(location.search).get("lang");
+  var lang = (urlLang === "en" || urlLang === "zh")
+    ? urlLang
+    : (localStorage.getItem("fylite-lang") === "en" ? "en" : "zh");
+  var statusDoc = null;
+
+  function text(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
+
+  function applyLang() {
+    var t = I18N[lang] || I18N.zh;
+    document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+    document.title = t.title;
+    text("hdr-title", t.title);
+    text("hdr-sub", t.sub);
+    text("nav-home", t.home);
+    text("nav-feat", t.feat);
+    text("lbl-updated", t.updated);
+    text("h-cov", t.cov);
+    text("h-hist", t.hist);
+    text("h-suites", t.suites);
+    text("th-suite", t.suite);
+    text("h-cases", t.cases);
+    text("lbl-cases-toggle", t.toggleCases);
+    text("lbl-filter-suite", t.fSuite);
+    text("lbl-filter-status", t.fStatus);
+    text("lbl-filter-q", t.fSearch);
+    text("th-c-suite", t.suite);
+    text("th-c-status", t.cStatus);
+    text("th-c-dur", t.cDur);
+    text("ftr-feat", t.ftrFeat);
+    text("ftr-cred", t.ftrCred);
+    text("lang-toggle", t.langBtn);
+    var homeHref = lang === "en" ? "index.en.html" : "index.html";
+    var featHref = lang === "en" ? "features.en.html" : "features.html";
+    var credHref = lang === "en" ? "credits.en.html" : "credits.html";
+    document.getElementById("nav-home").href = homeHref;
+    document.getElementById("nav-feat").href = featHref;
+    document.getElementById("ftr-feat").href = featHref;
+    document.getElementById("ftr-cred").href = credHref;
+    document.querySelector(".brand").href = homeHref;
+    if (statusDoc) renderDoc(statusDoc);
+  }
+
+  function td(val) {
+    var cell = document.createElement("td");
+    cell.textContent = String(val);
+    return cell;
+  }
+
+  function renderCases(cases) {
+    var suiteVal = document.getElementById("filter-suite").value;
+    var statusVal = document.getElementById("filter-status").value;
+    var q = document.getElementById("filter-q").value.trim().toLowerCase();
+    var body = document.getElementById("vv-cases-body");
+    body.textContent = "";
+    cases.forEach(function (c) {
+      if (suiteVal && c.suite !== suiteVal) return;
+      if (statusVal && c.status !== statusVal) return;
+      if (q && c.id.toLowerCase().indexOf(q) === -1) return;
+      var tr = document.createElement("tr");
+      tr.appendChild(td(c.id));
+      tr.appendChild(td(c.suite));
+      var stCell = document.createElement("td");
+      var badge = document.createElement("span");
+      badge.className = "vv-badge vv-" + (c.status === "PASS" ? "PASS" : (c.status === "FAIL" ? "FAIL" : "WARN"));
+      badge.textContent = c.status;
+      stCell.appendChild(badge);
+      tr.appendChild(stCell);
+      tr.appendChild(td(Number(c.duration_s || 0).toFixed(3)));
+      body.appendChild(tr);
+    });
+  }
+
+  function renderDoc(doc) {
+    var t = I18N[lang] || I18N.zh;
+    var parsedTs = Date.parse(doc.updated_at || "");
+    var isStale = !isNaN(parsedTs) && (Date.now() - parsedTs > 48 * 3600 * 1000);
+    var staleEl = document.getElementById("vv-stale");
+    if (isStale) {
+      staleEl.textContent = t.staleWarn;
+      staleEl.hidden = false;
+    } else {
+      staleEl.hidden = true;
+    }
+
+    var effStatus = isStale ? "STALE" : (doc.status || "WARN");
+    var badgeEl = document.getElementById("vv-overall-badge");
+    badgeEl.className = "vv-badge vv-" + effStatus;
+    badgeEl.textContent = effStatus;
+    text("vv-tag", doc.tag || "-");
+    text("vv-ver", doc.version || "-");
+    text("vv-tier", doc.tier || "-");
+    text("vv-updated", doc.updated_at || "-");
+
+    var countsWrap = document.getElementById("vv-counts");
+    countsWrap.textContent = "";
+    var counts = doc.counts || {};
+    ["PASS", "FAIL", "OPEN_DEFECT", "BLOCKED", "STALE"].forEach(function (key) {
+      var tile = document.createElement("div");
+      tile.className = "vv-tile";
+      var kEl = document.createElement("div");
+      kEl.className = "k";
+      kEl.textContent = key;
+      var vEl = document.createElement("div");
+      vEl.className = "v";
+      vEl.textContent = String(counts[key] != null ? counts[key] : 0);
+      tile.appendChild(kEl);
+      tile.appendChild(vEl);
+      countsWrap.appendChild(tile);
+    });
+
+    var covWrap = document.getElementById("vv-coverage");
+    covWrap.textContent = "";
+    var cov = doc.coverage || {};
+    [
+      ["module", t.moduleCov],
+      ["workflow", t.workflowCov]
+    ].forEach(function (pair) {
+      var item = cov[pair[0]] || { registered: 0, expected: 0 };
+      var reg = Number(item.registered || 0);
+      var exp = Number(item.expected || 0);
+      var pct = exp > 0 ? Math.min(100, Math.round((reg / exp) * 100)) : 0;
+      var card = document.createElement("div");
+      card.className = "vv-tile";
+      var kEl = document.createElement("div");
+      kEl.className = "k";
+      kEl.textContent = pair[1] + " (" + reg + "/" + exp + ")";
+      var barWrap = document.createElement("div");
+      barWrap.className = "vv-bar-wrap";
+      var bar = document.createElement("div");
+      bar.className = "vv-bar";
+      bar.style.width = pct + "%";
+      barWrap.appendChild(bar);
+      card.appendChild(kEl);
+      card.appendChild(barWrap);
+      covWrap.appendChild(card);
+    });
+
+    var histWrap = document.getElementById("vv-history");
+    histWrap.textContent = "";
+    (doc.history || []).forEach(function (h) {
+      var pill = document.createElement("span");
+      pill.className = "vv-day vv-" + (h.status || "WARN");
+      var hc = h.counts || {};
+      pill.textContent = h.date + " · " + h.status + " (" + (hc.PASS || 0) + " pass)";
+      pill.title = (h.tag || "") + " — PASS=" + (hc.PASS || 0) + ", FAIL=" + (hc.FAIL || 0);
+      histWrap.appendChild(pill);
+    });
+
+    var suitesBody = document.getElementById("vv-suites-body");
+    suitesBody.textContent = "";
+    var suiteSelect = document.getElementById("filter-suite");
+    var prevSuite = suiteSelect.value;
+    suiteSelect.textContent = "";
+    var allOpt = document.createElement("option");
+    allOpt.value = "";
+    allOpt.textContent = "ALL";
+    suiteSelect.appendChild(allOpt);
+    Object.keys(doc.suites || {}).forEach(function (s) {
+      var opt = document.createElement("option");
+      opt.value = s;
+      opt.textContent = s;
+      suiteSelect.appendChild(opt);
+      var row = doc.suites[s] || {};
+      var tr = document.createElement("tr");
+      tr.appendChild(td(s));
+      tr.appendChild(td(row.PASS || 0));
+      tr.appendChild(td(row.FAIL || 0));
+      tr.appendChild(td(row.OPEN_DEFECT || 0));
+      tr.appendChild(td(row.BLOCKED || 0));
+      tr.appendChild(td(row.STALE || 0));
+      suitesBody.appendChild(tr);
+    });
+    suiteSelect.value = prevSuite;
+
+    renderCases(doc.cases || []);
+    var disc = doc.disclaimer || {};
+    text("vv-disclaimer", disc[lang] || disc.zh || disc.en || "");
+  }
+
+  document.getElementById("lang-toggle").addEventListener("click", function () {
+    lang = lang === "zh" ? "en" : "zh";
+    try { localStorage.setItem("fylite-lang", lang); } catch (e) {}
+    applyLang();
+  });
+  ["filter-suite", "filter-status", "filter-q"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", function () {
+      if (statusDoc) renderCases(statusDoc.cases || []);
+    });
+  });
+
+  applyLang();
+  fetch("../data/vv-status.json", { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(function (doc) {
+      statusDoc = doc;
+      renderDoc(doc);
+    })
+    .catch(function (err) {
+      var t = I18N[lang] || I18N.zh;
+      var badgeEl = document.getElementById("vv-overall-badge");
+      badgeEl.className = "vv-badge vv-FAIL";
+      badgeEl.textContent = "ERROR";
+      text("vv-disclaimer", t.loadErr + err.message);
+    });
+})();
+</script>
+</body>
+</html>
